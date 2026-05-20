@@ -1,0 +1,19 @@
+FROM mcr.microsoft.com/dotnet/sdk:7.0 AS build
+WORKDIR /src
+
+COPY ["src/TrackingConsultant.Api/TrackingConsultant.Api.csproj", "src/TrackingConsultant.Api/"]
+COPY ["src/TrackingConsultant.Application/TrackingConsultant.Application.csproj", "src/TrackingConsultant.Application/"]
+COPY ["src/TrackingConsultant.Infrastructure/TrackingConsultant.Infrastructure.csproj", "src/TrackingConsultant.Infrastructure/"]
+COPY ["src/TrackingConsultant.Domain/TrackingConsultant.Domain.csproj", "src/TrackingConsultant.Domain/"]
+RUN dotnet restore "src/TrackingConsultant.Api/TrackingConsultant.Api.csproj"
+
+COPY . .
+RUN dotnet publish "src/TrackingConsultant.Api/TrackingConsultant.Api.csproj" -c Release -o /app/publish /p:UseAppHost=false
+
+FROM mcr.microsoft.com/dotnet/aspnet:7.0 AS final
+WORKDIR /app
+EXPOSE 8080
+ENV ASPNETCORE_URLS=http://+:8080
+
+COPY --from=build /app/publish .
+ENTRYPOINT ["dotnet", "TrackingConsultant.Api.dll"]

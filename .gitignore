@@ -1,0 +1,12 @@
+# Root
+.git/
+
+# Backend
+back/**/bin/
+back/**/obj/
+
+# Frontend
+front/node_modules/
+front/dist/
+
+.vs/

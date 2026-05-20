@@ -1,0 +1,23 @@
+services:
+  backend:
+    build:
+      context: ./back
+      dockerfile: src/TrackingConsultant.Api/Dockerfile
+    container_name: tracking-consultant-backend
+    ports:
+      - "5052:80"
+      - "5051:443"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+
+  frontend:
+    build:
+      context: ./front
+      dockerfile: Dockerfile
+    container_name: tracking-consultant-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_BASE_URL: http://localhost:5052
+    depends_on:
+      - backend

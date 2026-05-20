@@ -1,0 +1,11 @@
+services:
+  tracking-api:
+    build:
+      context: .
+      dockerfile: src/TrackingConsultant.Api/Dockerfile
+    container_name: tracking-consultant-api
+    ports:
+      - "5052:80"
+      - "5051:443"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
